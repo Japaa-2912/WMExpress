@@ -2633,6 +2633,44 @@ section.categoria {
 }
 
 /* ============================================================
+   SERVIÇOS ESPECIAIS — ORÇAMENTO MEDIANTE AVALIAÇÃO
+   ============================================================ */
+.modal__preco--orcamento {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.servico-card--orcamento .servico-preco {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.modal__avaliacao {
+  background: rgba(255, 215, 0, 0.07);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.modal__avaliacao strong {
+  display: block;
+  color: var(--dourado);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+
+.modal__avaliacao p {
+  color: #cfcfcf;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ============================================================
    ACESSIBILIDADE: FOCO VISÍVEL
    ============================================================ */
 a:focus-visible,

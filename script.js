@@ -48,6 +48,7 @@ const IMAGENS = {
   pacote4: 'img/pacote 4.jpg',
   produtos: 'img/produtos.jpg',
   descarte: 'img/descarte.jpg',
+  motoJetSkiQuadriciclo: 'img/motojetskiquadiciclo.png',
   wmexpress: 'img/WMEXPRESS.jpg',
   galeriaCorolla: 'img/ima galeria/corolla.jpg',
   galeriaI30B: 'img/ima galeria/I-30(2.jpg',
@@ -69,6 +70,7 @@ const CATEGORIAS = [
   { id: 'conveniencia', rotulo: 'Conveniência', numero: '05', titulo: 'Conveniência', descricao: 'Facilidades para você ganhar tempo no seu dia a dia.' },
   { id: 'pacotes', rotulo: 'Pacotes', numero: '06', titulo: 'Pacotes', descricao: 'Combinações de serviços especiais com o melhor da estética automotiva.' },
   { id: 'residencial', rotulo: 'Residencial', numero: '07', titulo: 'Serviços Residenciais', descricao: 'Segurança para a sua casa ou empresa, com instalação profissional.' },
+  { id: 'especiais', rotulo: 'Especiais', numero: '08', titulo: 'Serviços Especiais', descricao: 'Atendimento especializado para motos, quadriciclos e jet skis.' },
 ];
 
 // ============================================================
@@ -492,6 +494,39 @@ const SERVICOS = [
     alt: 'Instalação de câmera de segurança pela WM Express',
     recomendacoes: [],
   },
+
+  // ---------- SERVIÇOS ESPECIAIS ----------
+  {
+    id: 'servicos-especiais',
+    categoria: 'especiais',
+    nome: 'Serviços Especiais — Motos, Quadriciclos e Jet Ski',
+    preco: 'Orçamento mediante avaliação',
+    precoNumero: null,
+    semPreco: true,
+    resumo: 'Atendimento especializado para motos, quadriciclos e jet skis, com serviços de estética, limpeza, recuperação e acabamento conforme a necessidade de cada veículo.',
+    descricao: [
+      'A WM Express também trabalha com veículos especiais, realizando serviços de estética, limpeza, recuperação e acabamento conforme a necessidade de cada veículo.',
+      'Atendimento especializado para motos, quadriciclos e jet skis, com serviços que podem incluir limpeza detalhada, polimento, revitalização de plásticos, tratamento de peças, recuperação de acabamentos, pintura/reparo de componentes e outros serviços de estética automotiva conforme o estado e as características do veículo.',
+      'Este serviço não possui preço fixo: cada veículo precisa ser analisado individualmente. O valor será combinado após a avaliação, levando em consideração:',
+    ],
+    destaques: [
+      'modelo do veículo',
+      'estado de conservação',
+      'tamanho e quantidade de componentes',
+      'tipo de material e acabamento',
+      'serviço necessário',
+      'nível de recuperação desejado',
+    ],
+    avaliacao: {
+      titulo: '📸 Para solicitar uma avaliação',
+      texto: 'Envie pelo WhatsApp o modelo do veículo e, se possível, uma foto ou vídeo mostrando o estado atual. Nossa equipe poderá analisar a necessidade do serviço e passar o orçamento.',
+    },
+    whatsBotao: 'Agendar avaliação pelo WhatsApp',
+    whatsOverride: 'Olá! Gostaria de agendar uma avaliação para meu veículo. É uma [moto/quadriciclo/jet ski], modelo [modelo]. Vou enviar uma foto ou vídeo para vocês avaliarem e me passarem o orçamento.',
+    imagem: IMAGENS.motoJetSkiQuadriciclo,
+    alt: 'Serviços especiais para motos, quadriciclos e jet skis na WM Express',
+    recomendacoes: ['polimento-metais', 'polimento-tecnico', 'lavagem-detalhada-carro'],
+  },
 ];
 
 // ============================================================
@@ -602,6 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (servico.destaque) mods.push('servico-card--destaque');
     if (servico.tipo === 'pacote') mods.push('servico-card--pacote');
     if (servico.tipo === 'residencial') mods.push('servico-card--residencial');
+    if (servico.semPreco) mods.push('servico-card--orcamento');
     const badge = servico.selo
       ? `<span class="servico-badge ${servico.tipo === 'residencial' ? 'servico-badge--novo' : ''}">${servico.selo}</span>`
       : '';
@@ -757,6 +793,14 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `<div class="modal__obs"><strong>Observações</strong>${servico.obs.map(o => `<p>${o}</p>`).join('')}</div>`
       : '';
     const adicionais = servico.allowAddons ? montarAdicionaisHTML() : '';
+    const avaliacao = servico.avaliacao
+      ? `<div class="modal__avaliacao"><strong>${servico.avaliacao.titulo}</strong><p>${servico.avaliacao.texto}</p></div>`
+      : '';
+    const carrinhoBtn = servico.semPreco
+      ? ''
+      : `<button type="button" class="modal__carrinho" data-carrinho="${servico.id}">
+          <i class="ph ph-shopping-cart-simple" aria-hidden="true"></i> Adicionar ao carrinho
+        </button>`;
     const recom = recomendar(servico);
     const tipoMod = servico.tipo === 'pacote' ? ' modal__corpo--pacote' : '';
 
@@ -768,18 +812,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="modal__corpo${tipoMod}">
         <span class="modal__categoria">${categoria}</span>
         <h3 class="modal__titulo" id="modal-titulo" tabindex="-1">${servico.nome}</h3>
-        <p class="modal__preco">${servico.preco}</p>
+        <p class="modal__preco${servico.semPreco ? ' modal__preco--orcamento' : ''}">${servico.preco}</p>
         ${desc}
         ${destaques}
         ${inclui}
         ${obs}
+        ${avaliacao}
         ${adicionais}
         <a href="${linkWhatsApp(servico, adicionaisModal)}" class="modal__whats" target="_blank" rel="noopener">
-          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Solicitar pelo WhatsApp
+          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> ${servico.whatsBotao || 'Solicitar pelo WhatsApp'}
         </a>
-        <button type="button" class="modal__carrinho" data-carrinho="${servico.id}">
-          <i class="ph ph-shopping-cart-simple" aria-hidden="true"></i> Adicionar ao carrinho
-        </button>
+        ${carrinhoBtn}
         ${recom}
       </div>
     `;
