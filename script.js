@@ -7,6 +7,12 @@
 const WM = {
   whatsapp: '5511970298678',
   instagram: 'wmexpress.estetica',
+  // GOOGLE_REVIEWS_URL - link oficial da ficha da WM Express no
+  // Google (página onde o cliente deixa a avaliação).
+  // Substitua pelo link oficial quando tiver (ex.:
+  // https://g.page/r/xxxxx/reviews ). O valor atual usa a busca
+  // oficial do Google pelo nome da empresa, que leva à ficha real.
+  googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=WM+Express+Est%C3%A9tica+Automotiva+S%C3%A3o+Paulo',
 };
 
 // ============================================================
@@ -14,32 +20,43 @@ const WM = {
 // Para trocar uma foto, basta alterar o caminho aqui.
 // ============================================================
 const IMAGENS = {
-  lavagemSimplesCarro: 'img/lavagem-simples-completa-carropeq.webp',
-  lavagemSimplesSuv: 'img/lavagem-simples-completa-suv.webp',
+  lavagemSimplesCarro: 'img/lavagem-simples-completa-carro-peq.webp',
+  lavagemSimplesSuv: 'img/lavagem-simples-completa-SUV.webp',
   lavagemUtilitario: 'img/lavagem-utilitario-peq.webp',
-  lavagemPickupGrande: 'img/lavagem-completa-pickup-grandeporte.webp',
+  lavagemPickupGrande: 'img/lavagem-completa-pickup-grande-esporte.webp',
   lavagemDetalhadaCarro: 'img/lavagem-detalhada-carro-peq.webp',
-  lavagemDetalhadaSuv: 'img/lavagem-det-SUV.webp',
+  lavagemDetalhadaSuv: 'img/lavagem-det-SUV.png',
   lavagemMotor: 'img/lavagem de motor.webp',
-  lavagemChassis: 'img/lavagem de chassis.webp',
+  lavagemChassis: 'img/lavagem de chassis.jpg',
   higienizacaoPrata: 'img/higienização-prata-com-oxi.webp',
-  higienizacaoOuro: 'img/higienizaçao-ouro-com-oxi.webp',
-  oxiSanitizacao: 'img/oxisatinização.webp',
+  higienizacaoOuro: 'img/higienização-ouro-com-oxi.webp',
+  oxiSanitizacao: 'img/oxisatinização.jpg',
   trocaFiltroAr: 'img/troca de filtro.webp',
   polimentoTecnico: 'img/polimento tecnico.webp',
-  polimentoTecnicoSuv: 'img/polimento tec suv.webp',
+  polimentoTecnicoSuv: 'img/polimento tec suv.png',
   polimentoFarois: 'img/revitalização de farois.webp',
-  polimentoMetais: 'img/polimentometaisalumioniuoaçiinox.webp',
+  polimentoMetais: 'img/polimentodemetaisalimínioeaçoinox.webp',
   martelinhoOuro: 'img/martelinho de ouro.webp',
-  reparoTrocaVidro: 'img/rep e troca de vidro.webp',
+  reparoTrocaVidro: 'img/reparo e troca de vidro.webp',
   reparosPintura: 'img/reparo em pintura.webp',
-  insulfilm: 'img/insufilm.webp',
+  insulfilm: 'img/insufilm.jpg',
   levaTraz: 'img/leva e traz.webp',
   camaraSeguranca: 'img/camera de segurança.webp',
   pacote1: 'img/pacote-1.jpg',
   pacote2: 'img/pacote-2.jpg',
   pacote3: 'img/pacote-3.jpg',
+  pacote4: 'img/pacote 4.jpg',
+  produtos: 'img/produtos.jpg',
+  descarte: 'img/descarte.jpg',
+  motoJetSkiQuadriciclo: 'img/motojetskiquadiciclo.png',
   wmexpress: 'img/WMEXPRESS.jpg',
+  galeriaCorolla: 'img/ima galeria/corolla.jpg',
+  galeriaI30B: 'img/ima galeria/I-30(2.jpg',
+  galeriaI30: 'img/ima galeria/I-30.jpg',
+  galeriaMercedes: 'img/ima galeria/mercedes.jpg',
+  galeriaRenegade: 'img/ima galeria/renegade.jpg',
+  galeriaTeraB: 'img/ima galeria/Tera(2.jpg',
+  galeriaTera: 'img/ima galeria/Tera.jpg',
 };
 
 // ============================================================
@@ -53,6 +70,7 @@ const CATEGORIAS = [
   { id: 'conveniencia', rotulo: 'Conveniência', numero: '05', titulo: 'Conveniência', descricao: 'Facilidades para você ganhar tempo no seu dia a dia.' },
   { id: 'pacotes', rotulo: 'Pacotes', numero: '06', titulo: 'Pacotes', descricao: 'Combinações de serviços especiais com o melhor da estética automotiva.' },
   { id: 'residencial', rotulo: 'Residencial', numero: '07', titulo: 'Serviços Residenciais', descricao: 'Segurança para a sua casa ou empresa, com instalação profissional.' },
+  { id: 'especiais', rotulo: 'Especiais', numero: '08', titulo: 'Serviços Especiais', descricao: 'Atendimento especializado para motos, quadriciclos e jet skis.' },
 ];
 
 // ============================================================
@@ -74,7 +92,8 @@ const SERVICOS = [
     imagem: IMAGENS.lavagemSimplesCarro,
     alt: 'Lavagem simples completa de carro pequeno na WM Express',
     destaque: true,
-    selo: 'Carro-Chefe',
+    selo: 'MAIS PEDIDO',
+    allowAddons: true,
     recomendacoes: ['lavagem-detalhada-carro', 'oxi-sanitizacao', 'polimento-tecnico'],
   },
   {
@@ -87,6 +106,7 @@ const SERVICOS = [
     descricao: ['Lavagem completa com aspiração, porém simples como a de um lava-rápido tradicional, porém com produtos de excelente qualidade e o resultado que só a gente entrega.'],
     imagem: IMAGENS.lavagemSimplesSuv,
     alt: 'Lavagem simples completa de SUV na WM Express',
+    allowAddons: true,
     recomendacoes: ['lavagem-detalhada-suv', 'higienizacao-prata', 'lavagem-simples-carro'],
   },
   {
@@ -99,6 +119,7 @@ const SERVICOS = [
     descricao: ['Strada, Saveiro, Doblo, Fiorino, Courier ...'],
     imagem: IMAGENS.lavagemUtilitario,
     alt: 'Lavagem de utilitário pequeno porte na WM Express',
+    allowAddons: true,
     recomendacoes: ['lavagem-simples-carro', 'lavagem-pickup-grande', 'lavagem-motor'],
   },
   {
@@ -111,6 +132,7 @@ const SERVICOS = [
     descricao: ['Hilux, Ranger, L200, S10, Amarok, Dodge Ram'],
     imagem: IMAGENS.lavagemPickupGrande,
     alt: 'Lavagem completa de pick-up grande porte na WM Express',
+    allowAddons: true,
     recomendacoes: ['lavagem-simples-suv', 'lavagem-utilitario', 'lavagem-detalhada-suv'],
   },
   {
@@ -130,6 +152,7 @@ const SERVICOS = [
     obs: ['Destaque: resultado impecável para a parte externa do seu veículo.', 'Higienização interna inclusa.'],
     imagem: IMAGENS.lavagemDetalhadaCarro,
     alt: 'Lavagem detalhada de carro pequeno na WM Express',
+    allowAddons: true,
     recomendacoes: ['polimento-tecnico', 'higienizacao-ouro', 'lavagem-motor'],
   },
   {
@@ -149,6 +172,7 @@ const SERVICOS = [
     obs: ['Destaque: resultado impecável para a parte externa do seu veículo.', 'Higienização interna inclusa.'],
     imagem: IMAGENS.lavagemDetalhadaSuv,
     alt: 'Lavagem detalhada de SUV na WM Express',
+    allowAddons: true,
     recomendacoes: ['polimento-tecnico-suv', 'higienizacao-ouro', 'lavagem-motor'],
   },
   {
@@ -187,13 +211,13 @@ const SERVICOS = [
     id: 'higienizacao-prata',
     categoria: 'higienizacao',
     nome: 'Higienização Prata com Oxi-sanitização',
-    preco: 'R$ 699,00',
-    precoNumero: 699.00,
-    resumo: 'Higienização completa com remoção dos bancos e saídas de ar, lavagem simples e oxi-sanitização.',
+    preco: 'R$ 1.099,90',
+    precoNumero: 1099.90,
+    resumo: 'Higienização completa com remoção dos bancos e saídas de ar, lavagem simples com adicionais e oxi-sanitização.',
     descricao: [
       'Higienização completa do seu veículo com produtos especiais, para remover toda sujeira encrostada nos bancos, carpete, portas e teto.',
       'Fazemos a remoção dos bancos e saídas de ar.',
-      'Lavagem simples e oxi-sanitização.',
+      'Lavagem simples com adicionais e oxi-sanitização.',
     ],
     obs: ['Nessa higienização não removemos o carpete.'],
     imagem: IMAGENS.higienizacaoPrata,
@@ -204,14 +228,14 @@ const SERVICOS = [
     id: 'higienizacao-ouro',
     categoria: 'higienizacao',
     nome: 'Higienização Ouro com Oxi-sanitização',
-    preco: 'R$ 1.099,90',
-    precoNumero: 1099.90,
-    resumo: 'Higienização completa com remoção de carpete se necessário, bancos, saídas de ar, lavagem e oxi-sanitização inclusas.',
+    preco: 'R$ 1.299,90',
+    precoNumero: 1299.90,
+    resumo: 'Higienização completa com remoção de carpete se necessário, bancos, saídas de ar, lavagem simples com adicionais e oxi-sanitização inclusas.',
     descricao: [
       'Higienização completa do seu veículo com produtos especiais, para remover toda sujeira encrostada nos bancos, carpete, portas e teto.',
       'Se necessário, removemos o carpete e lavamos.',
       'Remoção dos bancos e saídas de ar.',
-      'Lavagem simples e oxi-sanitização inclusas.',
+      'Lavagem simples com adicionais e oxi-sanitização inclusas.',
     ],
     imagem: IMAGENS.higienizacaoOuro,
     alt: 'Higienização ouro do interior do veículo na WM Express',
@@ -254,25 +278,25 @@ const SERVICOS = [
     id: 'polimento-tecnico',
     categoria: 'polimento',
     nome: 'Polimento Técnico',
-    preco: 'R$ 599,00',
-    precoNumero: 599.00,
+    preco: 'R$ 1.099,90',
+    precoNumero: 1099.90,
     resumo: 'Acabamento fino e brilho extraordinário na pintura com produtos de excelente qualidade.',
     descricao: ['Polimento técnico do seu veículo com produtos de excelente qualidade, dando o acabamento fino e um brilho extraordinário na pintura do seu veículo.'],
     imagem: IMAGENS.polimentoTecnico,
     alt: 'Polimento técnico da pintura do veículo na WM Express',
-    recomendacoes: ['polimento-farois', 'lavagem-detalhada-carro', 'lavagem-motor'],
+    recomendacoes: ['polimento-farois', 'lavagem-detalhada-carro', 'pacote-polimento-vitrificacao'],
   },
   {
     id: 'polimento-tecnico-suv',
     categoria: 'polimento',
     nome: 'Polimento Técnico SUV',
-    preco: 'R$ 899,00',
-    precoNumero: 899.00,
+    preco: 'R$ 1.299,90',
+    precoNumero: 1299.90,
     resumo: 'Acabamento fino e brilho extraordinário na pintura com produtos de excelente qualidade.',
     descricao: ['Polimento técnico do seu veículo com produtos de excelente qualidade, dando o acabamento fino e um brilho extraordinário na pintura do seu veículo.'],
     imagem: IMAGENS.polimentoTecnicoSuv,
     alt: 'Polimento técnico de SUV na WM Express',
-    recomendacoes: ['polimento-tecnico', 'polimento-farois', 'lavagem-detalhada-suv'],
+    recomendacoes: ['polimento-tecnico', 'polimento-farois', 'pacote-polimento-vitrificacao'],
   },
   {
     id: 'polimento-farois',
@@ -293,8 +317,8 @@ const SERVICOS = [
     id: 'polimento-metais',
     categoria: 'polimento',
     nome: 'Polimento de Metais, Alumínio e Aço Inox',
-    preco: 'R$ 600,00',
-    precoNumero: 600.00,
+    preco: 'R$ 800,00',
+    precoNumero: 800.00,
     resumo: 'Polimento de rodas de liga leve, bengalas, kits de motos, aço inox e escapamentos.',
     descricao: [
       'Efetuamos o polimento de rodas de liga leve, polimento de bengalas de motos, todos os kits de motos, polimento de aço inox e escapamentos de moto.',
@@ -343,8 +367,8 @@ const SERVICOS = [
     id: 'reparos-pintura',
     categoria: 'reparos',
     nome: 'Reparos em Pintura',
-    preco: 'R$ 450,00',
-    precoNumero: 450.00,
+    preco: 'R$ 650,00',
+    precoNumero: 650.00,
     resumo: 'Pintura e re-pintura de peças danificadas que atingiram todas as camadas da pintura.',
     descricao: ['Efetuamos o serviço de pinturas e re-pinturas de peças que foram danificadas e atingiram todas as camadas da pintura.'],
     obs: ['O valor é cobrado por peça pintada.', 'Consulte condições.'],
@@ -356,8 +380,8 @@ const SERVICOS = [
     id: 'insulfilm',
     categoria: 'reparos',
     nome: 'Insulfilm',
-    preco: 'R$ 400,00',
-    precoNumero: 400.00,
+    preco: 'R$ 599,00',
+    precoNumero: 599.00,
     resumo: 'Aplicação de películas profissionais carbono, nos tons G5, G20 e G35.',
     descricao: [
       'Execução de aplicação de insulfilm, películas profissionais carbono.',
@@ -430,6 +454,24 @@ const SERVICOS = [
     alt: 'Pacote de serviços 3 da WM Express',
     recomendacoes: ['higienizacao-ouro', 'lavagem-motor', 'lavagem-detalhada-carro'],
   },
+  {
+    id: 'pacote-polimento-vitrificacao',
+    categoria: 'pacotes',
+    nome: 'Pacote de Polimento Profissional com Vitrificação',
+    preco: 'R$ 2.800,00',
+    precoNumero: 2800.00,
+    resumo: 'Polimento profissional com vitrificação, incluindo toda a lataria externa, maçanetas e emblemas.',
+    descricao: [
+      'Polimento profissional com vitrificação.',
+      'Serviço para veículos Hatch e SUV, incluindo toda a lataria externa, maçanetas e emblemas.',
+    ],
+    obs: ['veículos maiores consultar os valores'],
+    obsCard: 'veículos maiores consultar os valores',
+    tipo: 'pacote',
+    imagem: IMAGENS.pacote4,
+    alt: 'Pacote de Polimento Profissional com Vitrificação na WM Express',
+    recomendacoes: ['polimento-tecnico', 'polimento-tecnico-suv', 'higienizacao-ouro'],
+  },
 
   // ---------- SERVIÇOS RESIDENCIAIS ----------
   {
@@ -452,6 +494,39 @@ const SERVICOS = [
     alt: 'Instalação de câmera de segurança pela WM Express',
     recomendacoes: [],
   },
+
+  // ---------- SERVIÇOS ESPECIAIS ----------
+  {
+    id: 'servicos-especiais',
+    categoria: 'especiais',
+    nome: 'Serviços Especiais — Motos, Quadriciclos e Jet Ski',
+    preco: 'Orçamento mediante avaliação',
+    precoNumero: null,
+    semPreco: true,
+    resumo: 'Atendimento especializado para motos, quadriciclos e jet skis, com serviços de estética, limpeza, recuperação e acabamento conforme a necessidade de cada veículo.',
+    descricao: [
+      'A WM Express também trabalha com veículos especiais, realizando serviços de estética, limpeza, recuperação e acabamento conforme a necessidade de cada veículo.',
+      'Atendimento especializado para motos, quadriciclos e jet skis, com serviços que podem incluir limpeza detalhada, polimento, revitalização de plásticos, tratamento de peças, recuperação de acabamentos, pintura/reparo de componentes e outros serviços de estética automotiva conforme o estado e as características do veículo.',
+      'Este serviço não possui preço fixo: cada veículo precisa ser analisado individualmente. O valor será combinado após a avaliação, levando em consideração:',
+    ],
+    destaques: [
+      'modelo do veículo',
+      'estado de conservação',
+      'tamanho e quantidade de componentes',
+      'tipo de material e acabamento',
+      'serviço necessário',
+      'nível de recuperação desejado',
+    ],
+    avaliacao: {
+      titulo: '📸 Para solicitar uma avaliação',
+      texto: 'Envie pelo WhatsApp o modelo do veículo e, se possível, uma foto ou vídeo mostrando o estado atual. Nossa equipe poderá analisar a necessidade do serviço e passar o orçamento.',
+    },
+    whatsBotao: 'Agendar avaliação pelo WhatsApp',
+    whatsOverride: 'Olá! Gostaria de agendar uma avaliação para meu veículo. É uma [moto/quadriciclo/jet ski], modelo [modelo]. Vou enviar uma foto ou vídeo para vocês avaliarem e me passarem o orçamento.',
+    imagem: IMAGENS.motoJetSkiQuadriciclo,
+    alt: 'Serviços especiais para motos, quadriciclos e jet skis na WM Express',
+    recomendacoes: ['polimento-metais', 'polimento-tecnico', 'lavagem-detalhada-carro'],
+  },
 ];
 
 // ============================================================
@@ -459,24 +534,33 @@ const SERVICOS = [
 // tamanho: 'grande' (destaque 2x2) | 'largo' (2 colunas) | padrão
 // ============================================================
 const GALERIA = [
-  { imagem: IMAGENS.wmexpress, alt: 'Fachada e equipe da WM Express Estética Automotiva', tamanho: 'grande' },
-  { imagem: IMAGENS.lavagemSimplesCarro, alt: 'Lavagem simples completa de carro pequeno', tamanho: '' },
-  { imagem: IMAGENS.lavagemDetalhadaCarro, alt: 'Lavagem detalhada de carro pequeno', tamanho: 'largo' },
-  { imagem: IMAGENS.lavagemDetalhadaSuv, alt: 'Lavagem detalhada de SUV', tamanho: '' },
-  { imagem: IMAGENS.higienizacaoOuro, alt: 'Higienização ouro com oxi-sanitização', tamanho: 'largo' },
-  { imagem: IMAGENS.higienizacaoPrata, alt: 'Higienização prata com oxi-sanitização', tamanho: '' },
-  { imagem: IMAGENS.polimentoTecnico, alt: 'Polimento técnico da pintura', tamanho: '' },
-  { imagem: IMAGENS.polimentoFarois, alt: 'Polimento e revitalização de faróis', tamanho: '' },
-  { imagem: IMAGENS.martelinhoOuro, alt: 'Martelinho de ouro - recuperação de lataria', tamanho: '' },
-  { imagem: IMAGENS.insulfilm, alt: 'Aplicação de insulfilm', tamanho: '' },
-  { imagem: IMAGENS.lavagemMotor, alt: 'Lavagem de motor', tamanho: '' },
-  { imagem: IMAGENS.camaraSeguranca, alt: 'Instalação de câmera de segurança', tamanho: '' },
+  { imagem: IMAGENS.galeriaRenegade, alt: 'Renegade finalizado na WM Express', tamanho: 'grande' },
+  { imagem: IMAGENS.galeriaCorolla, alt: 'Corolla finalizado na WM Express', tamanho: 'largo' },
+  { imagem: IMAGENS.galeriaI30B, alt: 'I-30 finalizado na WM Express', tamanho: '' },
+  { imagem: IMAGENS.galeriaMercedes, alt: 'Mercedes finalizada na WM Express', tamanho: '' },
+  { imagem: IMAGENS.galeriaTeraB, alt: 'Tera finalizado na WM Express', tamanho: '' },
+  { imagem: IMAGENS.lavagemSimplesCarro, alt: 'Lavagem simples completa de carro pequeno na WM Express', tamanho: 'largo' },
+  { imagem: IMAGENS.galeriaI30, alt: 'I-30 finalizado na WM Express', tamanho: '' },
+  { imagem: IMAGENS.galeriaTera, alt: 'Tera finalizado na WM Express', tamanho: '' },
+  { imagem: IMAGENS.polimentoTecnico, alt: 'Polimento técnico da pintura na WM Express', tamanho: '' },
+  { imagem: IMAGENS.higienizacaoOuro, alt: 'Higienização ouro do interior do veículo na WM Express', tamanho: '' },
+];
+
+// ============================================================
+// ADICIONAIS EXCLUSIVOS PARA LAVAGENS (serviços com allowAddons)
+// ============================================================
+const ADICIONAIS_LAVAGEM = [
+  { id: 'cera', nome: 'Cera', preco: 20.00 },
+  { id: 'shampoo-acido', nome: 'Shampoo desincrustante ácido', preco: 20.00 },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ---------- CONFIG: LINKS DE WHATSAPP (fonte única em WM.whatsapp) ----------
+  // ---------- CONFIG: LINKS DE WHATSAPP E GOOGLE (fonte única) ----------
   document.querySelectorAll('[data-wa]').forEach(el => {
     el.href = `https://wa.me/${WM.whatsapp}`;
+  });
+  document.querySelectorAll('[data-google-reviews]').forEach(el => {
+    el.href = WM.googleReviewsUrl;
   });
 
   // ---------- MENU MOBILE ----------
@@ -553,12 +637,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (servico.destaque) mods.push('servico-card--destaque');
     if (servico.tipo === 'pacote') mods.push('servico-card--pacote');
     if (servico.tipo === 'residencial') mods.push('servico-card--residencial');
+    if (servico.semPreco) mods.push('servico-card--orcamento');
     const badge = servico.selo
       ? `<span class="servico-badge ${servico.tipo === 'residencial' ? 'servico-badge--novo' : ''}">${servico.selo}</span>`
       : '';
     const inclui = servico.inclui
       ? `<ul class="servico-inclui">${servico.inclui.map(i => `<li>${i}</li>`).join('')}</ul>`
       : `<p class="servico-resumo">${servico.resumo}</p>`;
+    const obsCard = servico.obsCard ? `<p class="servico-obs">${servico.obsCard}</p>` : '';
     return `
       <article class="servico-card ${mods.join(' ')}">
         <div class="card-media">
@@ -569,6 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3 class="servico-nome">${servico.nome}</h3>
           <p class="servico-preco">${servico.preco}</p>
           ${inclui}
+          ${obsCard}
           <button type="button" class="servico-btn" data-abrir="${servico.id}">Ver detalhes</button>
         </div>
       </article>
@@ -632,17 +719,65 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalContent = document.getElementById('modal-content');
   const modalClose = document.getElementById('modal-close');
   let ultimoFoco = null;
+  let servicoModalAtual = null;
+  let adicionaisModal = {};
 
-  function montarMensagemWhatsApp(servico) {
+  function formatarMoeda(v) {
+    return 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  }
+
+  function totalComAdicionais(servico, selecionados) {
+    const extra = ADICIONAIS_LAVAGEM
+      .filter(a => selecionados[a.id])
+      .reduce((s, a) => s + a.preco, 0);
+    return servico.precoNumero + extra;
+  }
+
+  function montarMensagemWhatsApp(servico, selecionados) {
     if (servico.whatsOverride) return servico.whatsOverride;
+    if (servico.allowAddons) {
+      const escolhidos = ADICIONAIS_LAVAGEM.filter(a => selecionados[a.id]);
+      let msg = `Olá! Tenho interesse no serviço de ${servico.nome}.\n\n`;
+      msg += `Valor do serviço: ${servico.preco}\n`;
+      if (escolhidos.length) {
+        msg += `\nAdicionais:\n`;
+        escolhidos.forEach(a => { msg += `- ${a.nome}: + ${formatarMoeda(a.preco)}\n`; });
+        msg += `\nValor total: ${formatarMoeda(totalComAdicionais(servico, selecionados))}`;
+      } else {
+        msg += `Adicionais: Nenhum\n`;
+        msg += `Valor total: ${formatarMoeda(totalComAdicionais(servico, selecionados))}`;
+      }
+      return msg;
+    }
     return `Olá! Vim pelo site da WM Express e tenho interesse no serviço de ${servico.nome}, no valor de ${servico.preco}. Gostaria de mais informações.`;
   }
 
-  function linkWhatsApp(servico) {
-    return `https://wa.me/${WM.whatsapp}?text=${encodeURIComponent(montarMensagemWhatsApp(servico))}`;
+  function linkWhatsApp(servico, selecionados) {
+    return `https://wa.me/${WM.whatsapp}?text=${encodeURIComponent(montarMensagemWhatsApp(servico, selecionados || {}))}`;
+  }
+
+  function montarAdicionaisHTML() {
+    return `
+      <div class="modal__adicionais">
+        <h4>Adicionais</h4>
+        ${ADICIONAIS_LAVAGEM.map(a => `
+          <label class="adicional">
+            <input type="checkbox" data-adicional="${a.id}">
+            <span class="adicional__nome">${a.nome}</span>
+            <span class="adicional__preco">+ ${formatarMoeda(a.preco)}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="modal__total">
+        <span>Valor total</span>
+        <strong data-total-modal>${servicoModalAtual.preco}</strong>
+      </div>
+    `;
   }
 
   function renderizarModal(servico) {
+    servicoModalAtual = servico;
+    adicionaisModal = {};
     const badge = servico.selo
       ? `<span class="servico-badge ${servico.tipo === 'residencial' ? 'servico-badge--novo' : ''}">${servico.selo}</span>`
       : '';
@@ -657,6 +792,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const obs = servico.obs && servico.obs.length
       ? `<div class="modal__obs"><strong>Observações</strong>${servico.obs.map(o => `<p>${o}</p>`).join('')}</div>`
       : '';
+    const adicionais = servico.allowAddons ? montarAdicionaisHTML() : '';
+    const avaliacao = servico.avaliacao
+      ? `<div class="modal__avaliacao"><strong>${servico.avaliacao.titulo}</strong><p>${servico.avaliacao.texto}</p></div>`
+      : '';
+    const carrinhoBtn = servico.semPreco
+      ? ''
+      : `<button type="button" class="modal__carrinho" data-carrinho="${servico.id}">
+          <i class="ph ph-shopping-cart-simple" aria-hidden="true"></i> Adicionar ao carrinho
+        </button>`;
     const recom = recomendar(servico);
     const tipoMod = servico.tipo === 'pacote' ? ' modal__corpo--pacote' : '';
 
@@ -668,17 +812,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="modal__corpo${tipoMod}">
         <span class="modal__categoria">${categoria}</span>
         <h3 class="modal__titulo" id="modal-titulo" tabindex="-1">${servico.nome}</h3>
-        <p class="modal__preco">${servico.preco}</p>
+        <p class="modal__preco${servico.semPreco ? ' modal__preco--orcamento' : ''}">${servico.preco}</p>
         ${desc}
         ${destaques}
         ${inclui}
         ${obs}
-        <a href="${linkWhatsApp(servico)}" class="modal__whats" target="_blank" rel="noopener">
-          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Solicitar pelo WhatsApp
+        ${avaliacao}
+        ${adicionais}
+        <a href="${linkWhatsApp(servico, adicionaisModal)}" class="modal__whats" target="_blank" rel="noopener">
+          <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> ${servico.whatsBotao || 'Solicitar pelo WhatsApp'}
         </a>
-        <button type="button" class="modal__carrinho" data-carrinho="${servico.id}">
-          <i class="ph ph-shopping-cart-simple" aria-hidden="true"></i> Adicionar ao carrinho
-        </button>
+        ${carrinhoBtn}
         ${recom}
       </div>
     `;
@@ -775,23 +919,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const lightboxEl = document.getElementById('lightbox');
+  let galeriaAtual = GALERIA;
   let indiceGaleria = 0;
   let touchX = null;
 
   function atualizarLightbox() {
     if (!lightboxEl) return;
-    const item = GALERIA[indiceGaleria];
+    const item = galeriaAtual[indiceGaleria];
     const img = document.getElementById('lightbox-img');
     const caption = document.getElementById('lightbox-caption');
     const counter = document.getElementById('lightbox-counter');
     if (img) { img.src = item.imagem; img.alt = item.alt; }
     if (caption) caption.textContent = item.alt;
-    if (counter) counter.textContent = `${indiceGaleria + 1} / ${GALERIA.length}`;
+    if (counter) counter.textContent = `${indiceGaleria + 1} / ${galeriaAtual.length}`;
   }
 
   function abrirLightbox(indice) {
     if (!lightboxEl) return;
+    galeriaAtual = GALERIA;
     indiceGaleria = indice;
+    atualizarLightbox();
+    lightboxEl.classList.add('open');
+    lightboxEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('menu-open');
+    const fechar = document.getElementById('lightbox-close');
+    if (fechar) fechar.focus();
+  }
+
+  // Imagem única (produtos, banner descarte etc.) no lightbox existente
+  function abrirLightboxUnica(imagem, alt) {
+    if (!lightboxEl) return;
+    galeriaAtual = [{ imagem, alt }];
+    indiceGaleria = 0;
     atualizarLightbox();
     lightboxEl.classList.add('open');
     lightboxEl.setAttribute('aria-hidden', 'false');
@@ -811,7 +970,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function navegarLightbox(delta) {
     if (!lightboxEl || !lightboxEl.classList.contains('open')) return;
-    indiceGaleria = (indiceGaleria + delta + GALERIA.length) % GALERIA.length;
+    indiceGaleria = (indiceGaleria + delta + galeriaAtual.length) % galeriaAtual.length;
     atualizarLightbox();
   }
 
@@ -897,6 +1056,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- DELEGAÇÃO DE CLIQUE ----------
   document.addEventListener('click', (e) => {
+    const btnProd = e.target.closest('[data-abrir-produtos]');
+    if (btnProd) {
+      abrirLightboxUnica(IMAGENS.produtos, 'Produtos utilizados pela WM Express');
+      return;
+    }
+    const btnDescarte = e.target.closest('[data-abrir-descarte]');
+    if (btnDescarte) {
+      abrirLightboxUnica(IMAGENS.descarte, 'Banner de descarte sustentável da WM Express');
+      return;
+    }
     const btnGal = e.target.closest('[data-galeria]');
     if (btnGal) {
       abrirLightbox(parseInt(btnGal.getAttribute('data-galeria'), 10));
@@ -918,6 +1087,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.id === 'open-cart' || e.target.closest('#open-cart')) abrirCarrinho();
     if (e.target.id === 'overlay') fecharCarrinho();
     if (e.target.classList.contains('cart-close')) fecharCarrinho();
+  });
+
+  // ---------- ADICIONAIS: ATUALIZAR TOTAL E WHATSAPP AO VIVO ----------
+  document.addEventListener('change', (e) => {
+    const cb = e.target.closest('[data-adicional]');
+    if (!cb) return;
+    const id = cb.getAttribute('data-adicional');
+    if (cb.checked) adicionaisModal[id] = true;
+    else delete adicionaisModal[id];
+
+    const label = cb.closest('.adicional');
+    if (label) label.classList.toggle('adicional--ativo', cb.checked);
+
+    const totalEl = document.querySelector('[data-total-modal]');
+    if (totalEl && servicoModalAtual) {
+      totalEl.textContent = formatarMoeda(totalComAdicionais(servicoModalAtual, adicionaisModal));
+    }
+    const whats = document.querySelector('.modal__whats');
+    if (whats && servicoModalAtual) {
+      whats.href = linkWhatsApp(servicoModalAtual, adicionaisModal);
+    }
   });
 
   // ---------- TECLAS: ESC (modal > lightbox > carrinho > menu) e setas ----------

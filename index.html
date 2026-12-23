@@ -17,7 +17,7 @@
     <header class="header" id="header">
         <div class="container header__container">
             <a href="index.html" class="logo" aria-label="WM Express - Página inicial">
-                WM<span>Express</span>
+                <img src="img/logo superior.png" alt="WM Express - Estética Automotiva" class="logo__img">
             </a>
             <nav class="header__nav" id="header-nav" aria-label="Navegação principal">
                 <a href="index.html" class="header__link">Início</a>
@@ -122,6 +122,19 @@
                             <button type="button" class="card-btn" data-abrir="pacote-3">Ver detalhes</button>
                         </div>
                     </div>
+                    <!-- Pacote de Polimento Profissional -->
+                    <div class="card card--premium reveal">
+                        <div class="card-media">
+                            <img src="img/pacote 4.jpg" alt="Pacote de Polimento Profissional com Vitrificação da WM Express" class="card-img" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Pacote de Polimento Profissional com Vitrificação</h3>
+                            <p class="card-price">R$ 2.800,00</p>
+                            <p class="card-desc">Polimento profissional com vitrificação. Serviço para veículos Hatch e SUV, incluindo toda a lataria externa, maçanetas e emblemas.</p>
+                            <p class="card-obs">veículos maiores consultar os valores</p>
+                            <button type="button" class="card-btn" data-abrir="pacote-polimento-vitrificacao">Ver detalhes</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -135,6 +148,87 @@
                     <p class="section__description">Fotos reais dos serviços de estética automotiva realizados pela WM Express.</p>
                 </div>
                 <div class="galeria-grid reveal" id="galeria-root"></div>
+            </div>
+        </section>
+
+        <!-- AVALIAÇÕES GOOGLE -->
+        <section class="section" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
+            <div class="container">
+                <div class="section__header reveal">
+                    <span class="section__overline">Reputação no Google</span>
+                    <h2 class="section__title" id="titulo-avaliacoes">Avaliações dos Nossos Clientes</h2>
+                    <p class="section__description">Experiências reais de quem já cuidou do veículo com a WM Express.</p>
+                </div>
+
+                <div class="reviews-lista reveal">
+                    <article class="review-card">
+                        <div class="review-card__topo">
+                            <span class="review-card__avatar" aria-hidden="true">T</span>
+                            <div class="review-card__ident">
+                                <h3 class="review-card__nome">Terapeuta Carvalho</h3>
+                                <div class="review-card__meta">
+                                    <span class="review-card__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                                    <span class="review-card__tempo">um mês atrás</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__texto">"Conheci o lava rápido hoje e o washington fez um ótimo trabalho no meu carro!"</p>
+                        <a href="https://www.google.com/maps/contrib/110295385193797164549/reviews?hl=pt-BR" class="review-card__link" target="_blank" rel="noopener noreferrer">Ver avaliação no Google</a>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-card__topo">
+                            <span class="review-card__avatar" aria-hidden="true">D</span>
+                            <div class="review-card__ident">
+                                <h3 class="review-card__nome">Diosilei Mateus</h3>
+                                <div class="review-card__meta">
+                                    <span class="review-card__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                                    <span class="review-card__tempo">um mês atrás</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__texto">"profissionais no que fazem, ficou excelente o trabalho parece outro carro."</p>
+                        <a href="https://www.google.com/maps/contrib/117212895347565966352/reviews?hl=pt-BR" class="review-card__link" target="_blank" rel="noopener noreferrer">Ver avaliação no Google</a>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-card__topo">
+                            <span class="review-card__avatar" aria-hidden="true">T</span>
+                            <div class="review-card__ident">
+                                <h3 class="review-card__nome">Thais Pedrosa</h3>
+                                <div class="review-card__meta">
+                                    <span class="review-card__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+                                    <span class="review-card__tempo">um mês atrás</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__texto">"Lavagem perfeita!!! Muito atenciosos 👏🏻"</p>
+                        <a href="https://www.google.com/maps/contrib/108822630975380230430/reviews?hl=pt-BR" class="review-card__link" target="_blank" rel="noopener noreferrer">Ver avaliação no Google</a>
+                    </article>
+                </div>
+
+                <div class="avaliacao-cta reveal">
+                    <span class="avaliacao-cta__icon" aria-hidden="true"><i class="ph ph-star-fill"></i></span>
+                    <h3 class="avaliacao-cta__titulo">Quer compartilhar sua experiência?</h3>
+                    <p class="avaliacao-cta__texto">Sua opinião é muito importante para nós e ajuda outros clientes a conhecerem a WM Express.</p>
+                    <a href="#" data-google-reviews class="btn btn--dourado btn--lg" target="_blank" rel="noopener noreferrer">
+                        <i class="ph ph-star" aria-hidden="true"></i> Avalie-nos aqui!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUTOS UTILIZADOS -->
+        <section class="section section--produtos" id="produtos" aria-labelledby="titulo-produtos">
+            <div class="container">
+                <div class="produtos-card reveal">
+                    <h2 class="produtos-card__titulo" id="titulo-produtos">Produtos Utilizados</h2>
+                    <button type="button" class="produtos-card__media" data-abrir-produtos aria-label="Ampliar foto dos produtos utilizados pela WM Express">
+                        <img src="img/produtos.jpg" alt="Produtos utilizados pela WM Express" loading="lazy">
+                        <span class="produtos-card__zoom" aria-hidden="true"><i class="ph ph-magnifying-glass-plus"></i></span>
+                    </button>
+                    <p class="produtos-card__texto">Trabalhamos com produtos de qualidade para entregar o melhor resultado em cada serviço.</p>
+                </div>
             </div>
         </section>
 
@@ -155,6 +249,18 @@
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESCARTE SUSTENTÁVEL -->
+        <section class="section section--descarte" id="descarte" aria-label="Banner de descarte sustentável da WM Express">
+            <div class="container">
+                <div class="descarte-banner reveal">
+                    <button type="button" class="descarte-banner__media" data-abrir-descarte aria-label="Ampliar banner de descarte sustentável da WM Express">
+                        <img src="img/descarte.jpg" alt="Banner de descarte sustentável da WM Express - descarte de baterias automotivas e pneus" loading="lazy">
+                        <span class="descarte-banner__zoom" aria-hidden="true"><i class="ph ph-magnifying-glass-plus"></i></span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -188,6 +294,7 @@
             </div>
             <div class="footer__bottom">
                 &copy; 2024 WM Express Estética Automotiva. Todos os direitos reservados.
+                <a href="privacidade.html" class="footer__link footer__bottom-link">Política de Privacidade</a>
             </div>
         </div>
     </footer>
